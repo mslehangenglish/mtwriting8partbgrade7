@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Questions 33 - 40 - Ms Lê Hằng English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================
+       1. GIAO DIỆN NỀN LOANG & HỌA TIẾT SVG GAMIFICATION
+       ========================================== */
+    :root {
+      --primary-purple: #8854C0;
+      --accent-yellow: #FDCB6E;
+      --accent-teal: #00C9A7;
+      --correct-green: #00D26A;
+      --wrong-red: #FF4757;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-dark: #2D3436;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      min-height: 100vh;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 10px;
+      position: relative;
+      overflow-x: hidden;
+      
+      /* Gradient chuyển màu loang mượt continuous */
+      background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675, #6C5CE7);
+      background-size: 400% 400%;
+      animation: gradientSmooth 15s ease infinite;
+    }
+
+    @keyframes gradientSmooth {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Họa tiết SVG lơ lửng vui nhộn */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 100 100"><path fill="%23FFF" d="M25,10 L29,20 L40,20 L31,27 L34,38 L25,31 L16,38 L19,27 L10,20 L21,20 Z"/><circle cx="75" cy="25" r="7" fill="%23FFF"/><path fill="%23FFF" d="M70,75 C70,70 80,70 80,75 C85,75 85,85 80,85 C80,90 70,90 70,85 C65,85 65,75 70,75 Z"/><path fill="%23FFF" d="M20,70 Q25,60 30,70 T40,70 T30,80 T20,70 Z"/><path fill="%23FFF" d="M80,15 C82,10 88,10 90,15 C95,17 95,23 90,25 C88,30 82,30 80,25 C75,23 75,17 80,15 Z"/></svg>');
+      background-size: 140px 140px;
+      animation: floatPattern 22s linear infinite;
+    }
+
+    @keyframes floatPattern {
+      from { background-position: 0 0; }
+      to { background-position: 500px 1000px; }
+    }
+
+    /* ==========================================
+       2. BỐ CỤC CHÍNH (CONTAINER)
+       ========================================== */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 25px 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22), 0 0 0 8px rgba(255,255,255,0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .teacher-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .teacher-header h5 {
+      font-size: 0.95rem;
+      color: var(--primary-purple);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: #E8D8F8;
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 20px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+    }
+
+    .alert-banner {
+      background: #FFF9DB;
+      border: 3px dashed #FCC419;
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin-bottom: 25px;
+      text-align: center;
+      color: #D9480F;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .alert-banner .title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: block;
+      margin-bottom: 4px;
+      color: #E65100;
+    }
+
+    .alert-banner .highlight {
+      color: #D32F2F;
+      text-decoration: underline;
+      font-style: italic;
+    }
+
+    .progress-box {
+      margin-bottom: 25px;
+      background: #E9ECEF;
+      border-radius: 14px;
+      height: 20px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid #CED4DA;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00C9A7, #00D26A);
+      transition: width 0.4s ease;
+    }
+
+    /* ==========================================
+       3. THẺ CÂU HỎI & NÚT LỰA CHỌN 3D
+       ========================================== */
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin: 25px 0 15px 0;
+      padding: 12px 18px;
+      background: #F1F3F5;
+      border-radius: 16px;
+      border-left: 6px solid var(--primary-purple);
+      line-height: 1.5;
+    }
+
+    .question-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      border: 2px solid #E9ECEF;
+      transition: transform 0.2s ease;
+    }
+
+    .question-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #2D3436;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #F8F9FA;
+      border: 2px solid #E9ECEF;
+      border-bottom: 5px solid #CED4DA;
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #495057;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(.disabled) {
+      transform: scale(1.01) translateY(-2px);
+      border-color: #B2BEC3;
+      background: #FFFFFF;
+    }
+
+    .option-btn:active:not(.disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .option-btn.correct {
+      background-color: #D4EDDA !important;
+      border-color: var(--correct-green) !important;
+      border-bottom-color: #27AE60 !important;
+      color: #155724 !important;
+    }
+
+    .option-btn.wrong {
+      background-color: #F8D7DA !important;
+      border-color: var(--wrong-red) !important;
+      border-bottom-color: #C0392B !important;
+      color: #721C24 !important;
+      animation: shake 0.4s ease;
+    }
+
+    .option-btn.disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* ==========================================
+       4. KHUNG GIẢI THÍCH CHI TIẾT 4 BƯỚC
+       ========================================== */
+    .explanation-box {
+      display: none;
+      margin-top: 18px;
+      background: #F8F9FA;
+      border: 2px dashed var(--primary-purple);
+      border-left: 6px solid var(--primary-purple);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explanation-box .exp-title {
+      font-weight: 800;
+      color: var(--primary-purple);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .explanation-box .step {
+      margin-bottom: 8px;
+    }
+
+    .explanation-box ul {
+      margin-left: 22px;
+      margin-bottom: 8px;
+    }
+
+    .explanation-box ul li {
+      margin-bottom: 3px;
+    }
+
+    .explanation-box .highlight-green {
+      color: #27AE60;
+      font-weight: 700;
+    }
+
+    /* ==========================================
+       5. NÚT NỘP BÀI VÀ POPUP KẾT QUẢ
+       ========================================== */
+    .submit-container {
+      text-align: center;
+      margin-top: 35px;
+      margin-bottom: 15px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(180deg, #00C9A7 0%, #00B894 100%);
+      color: white;
+      border: none;
+      border-bottom: 6px solid #008F68;
+      border-radius: 22px;
+      padding: 16px 50px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,201,167,0.35);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0,201,167,0.45);
+    }
+
+    .submit-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 26px;
+      padding: 32px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-score {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin: 15px 0;
+    }
+
+    .modal-feedback {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2D3436;
+      margin-bottom: 25px;
+      background: #F8F9FA;
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px dashed #B2BEC3;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--primary-purple);
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <div class="teacher-header">
+      <h5>Giáo viên tạo: Ms Lê Hằng English</h5>
+    </div>
+
+    <div class="alert-banner">
+      <span class="title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</span>
+      Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+      Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+      <span class="highlight">* Kéo tới đâu, làm tới đó! *</span>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="submit-container">
+      <button class="submit-btn" onclick="submitQuiz()">NỘP BÀI KIỂM TRA 🚀</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="result-modal">
+    <div class="modal-content">
+      <h2 style="color: var(--primary-purple);">🎉 KẾT QUẢ BÀI THI 🎉</h2>
+      <div class="modal-score" id="modal-score-text">0 / 0</div>
+      <div class="modal-feedback" id="modal-feedback-text"></div>
+      <button class="close-btn" onclick="closeModal()">Xem lại đáp án chi tiết</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================
+       1. CƠ SỞ DỮ LIỆU ĐỀ BÀI (Q33 - Q40)
+       ========================================== */
+    const quizData = [
+      // ----- PART 1: Finish the second sentence (Q33 - Q35) -----
+      {
+        id: 33,
+        section: "Finish the second sentence so that it has a similar meaning to the first one.",
+        question: "Question 33. I began to play the trumpet when I was 12 years old.<br>➔ I _______.",
+        options: [
+          { letter: "A", text: "have played the trumpet since I was 12 years old." },
+          { letter: "B", text: "have played the trumpet for I was 12 years old." },
+          { letter: "C", text: "played the trumpet since I was 12 years old." },
+          { letter: "D", text: "have begun playing the trumpet since I was 12 years old." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu gốc: 'Tôi bắt đầu chơi kèn trumpet khi tôi 12 tuổi.'",
+          step2: [
+            "A. have played the trumpet since I was 12 years old. (Tôi đã chơi kèn trumpet từ khi tôi 12 tuổi -> Đúng ngữ pháp).",
+            "B. ...for I was... (Sai vì đi với mốc thời gian/mệnh đề quá khứ phải dùng 'since', không dùng 'for').",
+            "C. played... since... (Sai vì vế chứa 'since' thì mệnh đề chính phải chia Hiện tại hoàn thành, không dùng Quá khứ đơn).",
+            "D. ...have begun playing... (Lặp từ 'begun', chỉ sự bắt đầu không kéo dài đến hiện tại)."
+          ],
+          step3: "Tại sao chọn A? Cấu trúc chuyển đổi từ Quá khứ đơn chỉ thời điểm bắt đầu sang Hiện tại hoàn thành chỉ hành động kéo dài: 'S + began/started + to-V/V-ing + when + Clause(QKĐ)' = 'S + have/has + V3/ed + since + Clause(QKĐ)'.",
+          step4: "Loại B sai giới từ 'for'; loại C sai thì Quá khứ đơn; loại D dùng thừa từ 'begun'."
+        }
+      },
+      {
+        id: 34,
+        section: "Finish the second sentence so that it has a similar meaning to the first one.",
+        question: "Question 34. I don't want to take part in this activity. It is not useful at all.<br>➔ I don't want _______.",
+        options: [
+          { letter: "A", text: "to take part in this activity because it is not useful at all." },
+          { letter: "B", text: "to take part in this activity so it is not useful at all." },
+          { letter: "C", text: "taking part in this activity because it is not useful at all." },
+          { letter: "D", text: "to take part in this activity although it is not useful at all." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu gốc: 'Tôi không muốn tham gia hoạt động này. Nó chẳng có ích gì cả.'",
+          step2: [
+            "A. to take part in this activity because it is not useful at all. (Tôi không muốn tham gia hoạt động này vì nó không có ích chút nào -> Đúng hoàn toàn).",
+            "B. ...so it is... (Dùng 'so' - vì vậy -> Sai logic nguyên nhân/kết quả).",
+            "C. ...taking part... (Sai vì sau 'don't want' dùng 'to-V', không dùng 'V-ing').",
+            "D. ...although... (Mặc dù -> Sai liên từ chỉ nguyên nhân)."
+          ],
+          step3: "Tại sao chọn A? Cấu trúc 'want + to-V' (muốn làm gì). Nối hai câu nguyên nhân - kết quả bằng liên từ 'because' (vì) ở giữa.",
+          step4: "Loại B sai liên từ 'so'; loại C sai dạng 'taking'; loại D sai liên từ nhượng bộ."
+        }
+      },
+      {
+        id: 35,
+        section: "Finish the second sentence so that it has a similar meaning to the first one.",
+        question: "Question 35. I like eating seafood, but she likes eating something else.<br>➔ What I like _______.",
+        options: [
+          { letter: "A", text: "is eating seafood, but she likes eating something else." },
+          { letter: "B", text: "is eat seafood, but she likes eating something else." },
+          { letter: "C", text: "are eating seafood, but she likes eating something else." },
+          { letter: "D", text: "likes eating seafood, but she likes eating something else." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu gốc: 'Tôi thích ăn hải sản, nhưng cô ấy lại thích ăn thứ khác.'",
+          step2: [
+            "A. is eating seafood, but she likes eating something else. (Điều tôi thích là ăn hải sản, nhưng cô ấy... -> Đúng ngữ pháp).",
+            "B. ...is eat... (Sai vì sau to-be không dùng động từ nguyên thể 'eat').",
+            "C. ...are eating... (Sai to-be số nhiều, chủ ngữ mệnh đề 'What I like' là số ít nên đi với 'is').",
+            "D. ...likes... (Thiếu động từ to-be 'is' làm vị ngữ chính)."
+          ],
+          step3: "Tại sao chọn A? Cấu trúc nhấn mạnh với mệnh đề quan hệ tự do (Cleft sentence/Pseudo-cleft): 'What + S + V + is + V-ing/N'. Mệnh đề 'What I like' đóng vai trò chủ ngữ số ít đi với 'is'.",
+          step4: "Loại B sai dạng động từ 'eat'; loại C sai to-be 'are'; loại D thiếu động từ to-be làm vị ngữ."
+        }
+      },
+
+      // ----- PART 2: Write sentences using the given words/phrases (Q36 - Q38) -----
+      {
+        id: 36,
+        section: "Write sentences using the given words/phrases.",
+        question: "Question 36. Volunteers/ wash/ dirty clothes/ classify/ before/ give/ the poor.<br>➔ _______.",
+        options: [
+          { letter: "A", text: "Volunteers wash dirty clothes and classify them before giving them to the poor." },
+          { letter: "B", text: "Volunteers wash dirty clothes classify before give the poor." },
+          { letter: "C", text: "Volunteers wash dirty clothes and classify before give to the poor." },
+          { letter: "D", text: "Volunteers wash dirty clothes and classify them before to give the poor." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu hỏi: 'Các tình nguyện viên giặt quần áo bẩn và phân loại chúng trước khi trao cho người nghèo.'",
+          step2: [
+            "A. Volunteers wash dirty clothes and classify them before giving them to the poor. (Đúng ngữ pháp).",
+            "B. ...classify before give... (Thiếu từ nối 'and', thiếu tân ngữ và sau giới từ 'before' không dùng V-bare).",
+            "C. ...before give... (Sai vì sau giới từ 'before' phải dùng V-ing 'giving').",
+            "D. ...before to give... (Sai cấu trúc 'before to V')."
+          ],
+          step3: "Tại sao chọn A? Dùng 'and' nối hai hành động 'wash' và 'classify'. Quy tắc: Sau giới từ (như 'before') động từ phải ở dạng V-ing ('before giving'). Cụm từ: 'give something to someone' (trao cái gì cho ai).",
+          step4: "Loại B, C, D do chia sai dạng V-ing theo sau giới từ 'before'."
+        }
+      },
+      {
+        id: 37,
+        section: "Write sentences using the given words/phrases.",
+        question: "Question 37. Visit/ art galleries/ what/ she/ really/ interested.<br>➔ _______.",
+        options: [
+          { letter: "A", text: "Visiting art galleries is what she is really interested in." },
+          { letter: "B", text: "Visit art galleries is what she really interested." },
+          { letter: "C", text: "Visiting art galleries what she is really interested in." },
+          { letter: "D", text: "Visiting art galleries is what she really interested in." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu hỏi: 'Ghé thăm các phòng triển lãm nghệ thuật là điều mà cô ấy thực sự thích.'",
+          step2: [
+            "A. Visiting art galleries is what she is really interested in. (Đúng cấu trúc chuẩn ngữ pháp).",
+            "B. Visit... (Đứng đầu câu làm chủ ngữ phải dùng danh động từ 'Visiting', vế sau thiếu to-be và giới từ 'in').",
+            "C. ...galleries what... (Thiếu động từ to-be 'is' nối vế chính).",
+            "D. ...she really interested... (Thiếu động từ to-be 'is' trong cụm 'be interested in')."
+          ],
+          step3: "Tại sao chọn A? Danh động từ làm chủ ngữ: 'Visiting art galleries + is'. Mệnh đề nhấn mạnh bổ nghĩa: 'what + S + be + really interested in'. Cụm cố định bắt buộc có giới từ 'in': 'be interested in'.",
+          step4: "Loại B dùng V-bare đứng đầu làm chủ ngữ; loại C thiếu 'is' chính; loại D thiếu 'is' trong cụm 'interested in'."
+        }
+      },
+      {
+        id: 38,
+        section: "Write sentences using the given words/phrases.",
+        question: "Question 38. I/ really/ enjoy/ play/ musical instruments/ but/ I/ not/ have/ much/ free-time/ that.<br>➔ _______.",
+        options: [
+          { letter: "A", text: "I really enjoy playing musical instruments, but I do not have much free time for that." },
+          { letter: "B", text: "I really enjoy to play musical instruments, but I not have much free time for that." },
+          { letter: "C", text: "I really enjoy playing musical instruments, but I don't have many free time for that." },
+          { letter: "D", text: "I really enjoy playing musical instruments, but I have not much free time that." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu hỏi: 'Tôi thực sự thích chơi các nhạc cụ, nhưng tôi không có nhiều thời gian rảnh cho việc đó.'",
+          step2: [
+            "A. I really enjoy playing musical instruments, but I do not have much free time for that. (Đúng ngữ pháp).",
+            "B. ...enjoy to play... (Sai vì sau 'enjoy' dùng V-ing 'playing', vế sau thiếu trợ động từ 'do').",
+            "C. ...many free time... (Sai vì 'free time' không đếm được phải dùng 'much', không dùng 'many').",
+            "D. ...free time that. (Thiếu giới từ 'for' trước 'that')."
+          ],
+          step3: "Tại sao chọn A? Cấu trúc 'enjoy + V-ing' -> 'enjoy playing'. Mượn trợ động từ ở thì Hiện tại đơn phủ định: 'do not (don't) have'. 'Free time' là danh từ không đếm được đi với 'much' và giới từ 'for that'.",
+          step4: "Loại B sai dạng 'to play'; loại C sai lượng từ 'many'; loại D thiếu giới từ 'for'."
+        }
+      },
+
+      // ----- PART 3: Combine the two sentences (Q39 - Q40) -----
+      {
+        id: 39,
+        section: "Combine the two sentences into a new one using the given words in brackets. Do not change the given words in any ways.",
+        question: "Question 39. I don't like pop music. My sister doesn't like pop music. (neither)<br>➔ _______.",
+        options: [
+          { letter: "A", text: "Neither I nor my sister likes pop music." },
+          { letter: "B", text: "Neither I or my sister likes pop music." },
+          { letter: "C", text: "Neither I nor my sister don't like pop music." },
+          { letter: "D", text: "Neither I nor my sister like not pop music." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu gốc: 'Tôi không thích nhạc pop. Chị gái tôi cũng không thích nhạc pop.'",
+          step2: [
+            "A. Neither I nor my sister likes pop music. (Cả tôi lẫn chị gái đều không thích nhạc pop -> Đúng ngữ pháp).",
+            "B. ...Neither... or... (Sai cặp từ nối, phải đi với 'nor', không đi với 'or').",
+            "C. ...don't like... (Sai vì 'Neither...nor' bản thân đã mang nghĩa phủ định, không dùng thêm 'don't').",
+            "D. ...like not... (Cấu trúc phủ định bị rối sai ngữ pháp)."
+          ],
+          step3: "Tại sao chọn A? Cấu trúc tương liên phủ định: 'Neither + N1 + nor + N2 + V (chia theo N2)'. Do 'my sister' là danh từ số ít nên động từ 'like' thêm 's' thành 'likes'. Cấu trúc này đã mang sẵn nghĩa phủ định.",
+          step4: "Loại B dùng sai cặp 'or'; loại C mắc lỗi phủ định kép (double negative); loại D sai vị trí phủ định."
+        }
+      },
+      {
+        id: 40,
+        section: "Combine the two sentences into a new one using the given words in brackets. Do not change the given words in any ways.",
+        question: "Question 40. I was ill yesterday, but I still went to school. (In spite of)<br>➔ _______.",
+        options: [
+          { letter: "A", text: "In spite of being ill yesterday, I still went to school." },
+          { letter: "B", text: "In spite of I was ill yesterday, I still went to school." },
+          { letter: "C", text: "In spite of my illness yesterday, but I still went to school." },
+          { letter: "D", text: "In spite of being ill yesterday, but I still went to school." }
+        ],
+        correct: "A",
+        explanation: {
+          step1: "Dịch câu gốc: 'Hôm qua tôi bị ốm, nhưng tôi vẫn đi học.'",
+          step2: [
+            "A. In spite of being ill yesterday, I still went to school. (Mặc dù bị ốm hôm qua, tôi vẫn đi học -> Đúng ngữ pháp).",
+            "B. ...In spite of I was ill... (Sai vì sau 'In spite of' phải đi với V-ing/N, không đi trực tiếp với mệnh đề S + V).",
+            "C. ...but I still... (Sai vì đã dùng 'In spite of' đứng đầu thì không dùng liên từ 'but' ở giữa).",
+            "D. ...In spite of..., but... (Sai thừa liên từ 'but')."
+          ],
+          step3: "Tại sao chọn A? Cấu trúc chỉ sự nhượng bộ: 'In spite of + V-ing/Danh từ, Clause'. Hai vế cùng chủ ngữ 'I' nên rút gọn to-be 'was' thành danh động từ 'being' ('being ill'). Không dùng 'but' khi đã có 'In spite of'.",
+          step4: "Loại B dùng mệnh đề sau In spite of; loại C, D mắc lỗi thừa liên từ 'but'."
+        }
+      }
+    ];
+
+    /* ==========================================
+       2. TẠO ÂM THANH BẰNG WEB AUDIO API
+       ========================================== */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(110, audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      }
+    }
+
+    /* ==========================================
+       3. HIỆU ỨNG PHÁO GIẤY (CONFETTI)
+       ========================================== */
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675', '#00D26A', '#6C5CE7'];
+
+      for (let i = 0; i < 90; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 9 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 4 + 2,
+          rotation: Math.random() * 360
+        });
+      }
+
+      let animationFrame;
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.rotation += 2;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        });
+
+        if (pieces.some(p => p.y < canvas.height)) {
+          animationFrame = requestAnimationFrame(render);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(animationFrame);
+        }
+      }
+      render();
+    }
+
+    /* ==========================================
+       4. LOGIC HIỂN THỊ CÂU HỎI (GIỮ NGUYÊN THỨ TỰ)
+       ========================================== */
+    let userAnswers = {};
+
+    function shuffle(array) {
+      let currentIndex = array.length, randomIndex;
+      while (currentIndex !== 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+      }
+      return array;
+    }
+
+    function renderQuiz() {
+      const quizContainer = document.getElementById('quiz-container');
+      quizContainer.innerHTML = '';
+
+      const sections = {};
+      quizData.forEach(item => {
+        if (!sections[item.section]) {
+          sections[item.section] = [];
+        }
+        sections[item.section].push(item);
+      });
+
+      for (const secTitle in sections) {
+        const secHeader = document.createElement('div');
+        secHeader.className = 'section-heading';
+        secHeader.innerHTML = `📌 ${secTitle}`;
+        quizContainer.appendChild(secHeader);
+
+        // GIỮ NGUYÊN THỨ TỰ TỪ CÂU 33 ĐẾN 40
+        sections[secTitle].forEach(q => {
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.id = `q-card-${q.id}`;
+
+          const shuffledOptions = shuffle([...q.options]);
+
+          let optionsHTML = '<div class="options-grid">';
+          shuffledOptions.forEach(opt => {
+            optionsHTML += `
+              <button class="option-btn" 
+                      id="btn-${q.id}-${opt.letter}" 
+                      onclick="selectAnswer(${q.id}, '${opt.letter}', '${q.correct}')">
+                <strong>${opt.letter}.</strong> ${opt.text}
+              </button>
+            `;
+          });
+          optionsHTML += '</div>';
+
+          let expStepsHTML = '';
+          if (q.explanation.step2 && Array.isArray(q.explanation.step2)) {
+            expStepsHTML = '<ul>' + q.explanation.step2.map(item => `<li>${item}</li>`).join('') + '</ul>';
+          }
+
+          const explanationHTML = `
+            <div class="explanation-box" id="exp-${q.id}">
+              <div class="exp-title">💡 PHẦN GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+              <div class="step"><strong>1. Phân tích & Dịch nghĩa câu hỏi:</strong> ${q.explanation.step1}</div>
+              ${expStepsHTML}
+              <div class="step"><strong class="highlight-green">2. Tại sao chọn đáp án đúng?</strong> ${q.explanation.step3}</div>
+              <div class="step"><strong>3. Phân tích lỗi sai các đáp án còn lại:</strong> ${q.explanation.step4}</div>
+            </div>
+          `;
+
+          card.innerHTML = `
+            <div class="question-title">${q.question}</div>
+            ${optionsHTML}
+            ${explanationHTML}
+          `;
+
+          quizContainer.appendChild(card);
+        });
+      }
+    }
+
+    function selectAnswer(qId, selectedLetter, correctLetter) {
+      if (userAnswers[qId]) return;
+
+      userAnswers[qId] = selectedLetter;
+
+      const isCorrect = (selectedLetter === correctLetter);
+      const selectedBtn = document.getElementById(`btn-${qId}-${selectedLetter}`);
+      const correctBtn = document.getElementById(`btn-${qId}-${correctLetter}`);
+      const expBox = document.getElementById(`exp-${qId}`);
+
+      const allBtns = document.querySelectorAll(`#q-card-${qId} .option-btn`);
+      allBtns.forEach(btn => btn.classList.add('disabled'));
+
+      if (isCorrect) {
+        selectedBtn.classList.add('correct');
+        playSound('correct');
+        triggerConfetti();
+      } else {
+        selectedBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+        playSound('wrong');
+      }
+
+      if (expBox) {
+        expBox.style.display = 'block';
+      }
+
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const totalCount = quizData.length;
+      const percentage = (answeredCount / totalCount) * 100;
+      document.getElementById('progress-bar').style.width = percentage + '%';
+    }
+
+    /* ==========================================
+       5. LOGIC CHẤM ĐIỂM & TỔNG KẾT
+       ========================================== */
+    function submitQuiz() {
+      let score = 0;
+      const total = quizData.length;
+
+      quizData.forEach(q => {
+        if (userAnswers[q.id] === q.correct) {
+          score++;
+        }
+      });
+
+      const percentage = (score / total) * 100;
+      let feedback = "";
+
+      if (percentage < 50) {
+        feedback = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+      } else if (percentage <= 80) {
+        feedback = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+      } else {
+        feedback = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!";
+        triggerConfetti();
+      }
+
+      document.getElementById('modal-score-text').innerText = `${score} / ${total}`;
+      document.getElementById('modal-feedback-text').innerText = feedback;
+      document.getElementById('result-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('result-modal').style.display = 'none';
+    }
+
+    window.onload = function() {
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
